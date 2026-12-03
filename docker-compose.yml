@@ -1,0 +1,44 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      AIRSCOPE_SOURCE: archive
+      OLLAMA_URL: http://ollama:11434/api/chat
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-gemma3n:e2b}
+      OPENAQ_API_KEY: ${OPENAQ_API_KEY:-}
+      OPENAQ_CACHE_SECONDS: ${OPENAQ_CACHE_SECONDS:-600}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  ollama:
+    image: ollama/ollama:0.40.19
+    restart: unless-stopped
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 8s
+      retries: 10
+      start_period: 20s
+    # No host port: only the web container can call the local model service.
+
+  ollama-model:
+    image: ollama/ollama:0.40.19
+    restart: "no"
+    entrypoint: ["ollama"]
+    command: ["pull", "${OLLAMA_MODEL:-gemma3n:e2b}"]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    volumes:
+      - ollama-models:/root/.ollama
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+volumes:
+  ollama-models:
