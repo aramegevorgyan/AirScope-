@@ -1,0 +1,8 @@
+.env
+.env.*
+__pycache__/
+data/*.sqlite3*
+data/*-evaluation.json
+data/*-model.joblib
+
+data/.gemma-download.*/
