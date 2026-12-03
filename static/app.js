@@ -103,6 +103,7 @@
     bubble.textContent = text;
     log.appendChild(bubble);
     log.scrollTop = log.scrollHeight;
+    return bubble;
   }
 
   form?.addEventListener("submit", async event => {
@@ -122,10 +123,18 @@
       });
       const result = await response.json();
       if (!response.ok && !result.answer) throw new Error(result.error || "The assistant could not answer.");
-      addMessage(result.answer, "assistant");
+      const bubble = addMessage(result.answer, "assistant");
+      if (result.reference) {
+        const link = document.createElement("a");
+        link.href = result.reference;
+        link.textContent = "U.S. EPA · Health effects of particle pollution";
+        bubble.append(document.createElement("br"), link);
+        log.scrollTop = log.scrollHeight;
+      }
       status.textContent = result.source === "ollama"
-        ? "Answer assembled from verified facts"
-        : "Verified fallback response";
+        ? "Gemma explanation checked against station data"
+        : result.source === "dashboard" ? "Answer from verified facts"
+        : result.source === "scope" ? "General information only" : "Explanation service unavailable";
     } catch (error) {
       addMessage(error.message || "The assistant is unavailable.", "assistant");
       status.textContent = "Try again when the service is available";

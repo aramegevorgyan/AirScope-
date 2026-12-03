@@ -34,10 +34,10 @@ Open `http://127.0.0.1:8000`. A local `.env` file can hold `OPENAQ_API_KEY`; it 
 
 - `GET /` serves the dashboard.
 - `GET /api/results?station=<location_id>` returns the selected station's model evaluation, live API data state, and forecast when available.
-- `POST /api/chat` asks Ollama to select supported station-specific fact identifiers. Python assembles the answer from those verified facts.
+- `POST /api/chat` asks Gemma to explain the selected station’s results using evidence IDs from its report.
 - `GET /health` reports evaluation artifacts, Ollama availability, and whether an OpenAQ key is configured.
 
-The assistant presents text assembled by Python from evaluation facts. Ollama can select which supplied facts answer a question. It cannot supply displayed measurements, model scores, causes, confidence, or medical advice. A historical held-out replay is clearly labeled and is not presented as a live forecast.
+The app checks the cited facts and numbers and requests a second support check from Gemma before displaying generated prose. If the draft fails validation, the app displays the verified facts. General health context uses reviewed EPA wording alongside the station result. A historical held-out replay is clearly labeled and is not presented as a live forecast.
 
 ## Station selection
 
