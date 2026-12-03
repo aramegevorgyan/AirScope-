@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AirScope · Setup needed</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='airscope-icon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}?v=stations-20261203">
+</head>
+<body class="setup-page">
+  <main class="setup-card">
+    <a class="brand" href="/" aria-label="AirScope home"><img class="brand-logo" src="{{ url_for('static', filename='airscope-logo.svg') }}" alt=""></a>
+    <p class="eyebrow">PROJECT SETUP</p>
+    <h1>Evaluation results are not ready.</h1>
+    <p>{{ error }}</p>
+    <p>Run the AirScope main notebook through model evaluation, then reload this page.</p>
+  </main>
+</body>
+</html>

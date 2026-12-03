@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 82" role="img" aria-labelledby="title">
+  <title id="title">AirScope</title>
+  <g fill="none" stroke="#101b32" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="41" cy="41" r="35" stroke-width="5"/>
+    <path d="M8 41h18m30 0h18" stroke-width="5"/>
+    <path d="M27 41c1-11 8-18 18-18h5c9 0 15 5 15 12s-6 12-14 12H35c-7 0-12 4-12 10 0 6 5 10 13 10h11c9 0 15-5 15-12" stroke-width="4.5"/>
+    <path d="M41 7v8m0 52v8" stroke-width="5"/>
+  </g>
+  <g fill="#101b32">
+    <circle cx="24" cy="25" r="2.3"/><circle cx="32" cy="19" r="1.8"/>
+    <circle cx="52" cy="19" r="2"/><circle cx="66" cy="27" r="2.2"/>
+    <circle cx="19" cy="55" r="1.8"/><circle cx="31" cy="64" r="2"/>
+    <circle cx="54" cy="64" r="2.3"/><circle cx="67" cy="54" r="1.7"/>
+  </g>
+  <text x="91" y="57" fill="#101b32" font-family="Arial, Helvetica, sans-serif" font-size="47" font-weight="700" letter-spacing="-2.2">AirScope</text>
+</svg>
