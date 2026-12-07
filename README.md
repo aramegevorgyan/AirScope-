@@ -34,10 +34,10 @@ Open `http://127.0.0.1:8000`. A local `.env` file can hold `OPENAQ_API_KEY`; it 
 
 - `GET /` serves the dashboard.
 - `GET /api/results?station=<location_id>` returns the selected station's model evaluation, live API data state, and forecast when available.
-- `POST /api/chat` asks Gemma to explain the selected station’s results using evidence IDs from its report.
+- `POST /api/chat` accepts a question, selected station ID, and optional recent conversation. The chat remembers the last four exchanges while the station page stays open. Use **Compare streets** or name the stations in a question.
 - `GET /health` reports evaluation artifacts, Ollama availability, and whether an OpenAQ key is configured.
 
-The app checks the cited facts and numbers and requests a second support check from Gemma before displaying generated prose. If the draft fails validation, the app displays the verified facts. General health context uses reviewed EPA wording alongside the station result. A historical held-out replay is clearly labeled and is not presented as a live forecast.
+Gemma can explain air quality and forecasting concepts in its own words. For station claims it cites evidence assembled by the server. Street comparisons use each selected model’s saved test scores, with potentially different test dates. For historical pollution comparisons the server finds the latest scored date shared by the requested stations and supplies both predictions and measurements. You can also ask about a specific date, or ask for current readings and forecasts when OpenAQ data and station coverage allow. The app checks the draft against its evidence before display. General health explanations use EPA material and link to the source.
 
 ## Station selection
 

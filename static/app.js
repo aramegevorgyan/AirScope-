@@ -97,6 +97,13 @@
   const button = document.getElementById("send-button");
   const status = document.getElementById("chat-status");
 
+  const history = [];
+  const compare = document.getElementById("compare-streets");
+  compare?.addEventListener("click", () => {
+    input.value = "Compare forecast accuracy for all three streets using their held-out test results.";
+    form.requestSubmit();
+  });
+
   function addMessage(text, role) {
     const bubble = document.createElement("div");
     bubble.className = "message " + role + "-message";
@@ -114,15 +121,20 @@
     input.value = "";
     input.disabled = true;
     button.disabled = true;
+    if (compare) compare.disabled = true;
     status.textContent = "Checking the verified results…";
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, station_id: form.dataset.stationId }),
+        body: JSON.stringify({ question, station_id: form.dataset.stationId, history }),
       });
       const result = await response.json();
       if (!response.ok && !result.answer) throw new Error(result.error || "The assistant could not answer.");
+      if (response.ok) {
+        history.push({ role: "user", content: question }, { role: "assistant", content: result.answer.slice(0, 1200) });
+        if (history.length > 8) history.splice(0, history.length - 8);
+      }
       const bubble = addMessage(result.answer, "assistant");
       if (result.reference) {
         const link = document.createElement("a");
@@ -141,6 +153,7 @@
     } finally {
       input.disabled = false;
       button.disabled = false;
+      if (compare) compare.disabled = false;
       input.focus();
     }
   });

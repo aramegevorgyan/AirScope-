@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f6f5ef">
   <title>AirScope · PM₂.₅ forecast lab</title>
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='airscope-icon.svg') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}?v=stations-20261203">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}?v=street-chat-2">
 </head>
 <body>
   <header class="topbar">
@@ -70,7 +70,7 @@
       <div class="assistant-intro">
         <p class="eyebrow">01 / ASK AIRSCOPE</p>
         <h2>Ask about the<br>evidence.</h2>
-        <p>Ask about this station, its latest OpenAQ readings, the live forecast, model errors, or study limitations. Answers use verified station-specific facts.</p>
+        <p>Ask Gemma about air quality, compare the streets, or follow up on a forecast.</p>
         <span class="model-chip"><span class="status-dot"></span> LOCAL MODEL · {{ ollama_model }}</span>
       </div>
       <div class="chat-card">
@@ -81,7 +81,7 @@
         <form id="chat-form" data-station-id="{{ station_id }}">
           <label class="sr-only" for="question">Ask a question about the results</label>
           <textarea id="question" name="question" maxlength="600" rows="2" placeholder="{% if report %}Which model had the lowest test MAE?{% else %}When was the latest reading?{% endif %}" required></textarea>
-          <div class="chat-controls"><span id="chat-status">Grounded in this station’s results</span><button id="send-button" type="submit">Ask <span aria-hidden="true">↗</span></button></div>
+          <div class="chat-controls"><span id="chat-status">Ask about {{ selected_station.name }}</span><button id="compare-streets" type="button">Compare streets</button><button id="send-button" type="submit">Ask <span aria-hidden="true">↗</span></button></div>
         </form>
       </div>
     </section>
@@ -189,6 +189,6 @@
 
   <footer><a class="brand" href="/" aria-label="AirScope home"><img class="brand-logo" src="{{ url_for('static', filename='airscope-logo.svg') }}" alt=""></a><span>Data: Clarity via OpenAQ · CC0 1.0</span><span>For model exploration and evaluation</span></footer>
   <script id="chart-data" type="application/json">{{ {"history": history, "monthly": monthly, "test_metrics": report.metrics.test if report else []}|tojson }}</script>
-  <script src="{{ url_for('static', filename='app.js') }}?v=stations-20261203" defer></script>
+  <script src="{{ url_for('static', filename='app.js') }}?v=street-chat-2" defer></script>
 </body>
 </html>
