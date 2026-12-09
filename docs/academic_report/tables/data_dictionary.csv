@@ -1,0 +1,137 @@
+file,table,rows,column,storage_type,meaning
+data/airscope-features.sqlite3,forecast_features,297.0,issue_date,TIMESTAMP,Local issue day t
+data/airscope-features.sqlite3,forecast_features,297.0,issue_time,TIMESTAMP,23:00 local on issue date
+data/airscope-features.sqlite3,forecast_features,297.0,target_date,TIMESTAMP,Next local calendar day
+data/airscope-features.sqlite3,forecast_features,297.0,target_period_end,TIMESTAMP,Midnight after the target day
+data/airscope-features.sqlite3,forecast_features,297.0,persistence_ug_m3,REAL,Mean of eligible issue-day hours
+data/airscope-features.sqlite3,forecast_features,297.0,hours_through_22,INTEGER,Count of observed eligible hours
+data/airscope-features.sqlite3,forecast_features,297.0,pm25_lag_1d,REAL,Daily mean on t−1
+data/airscope-features.sqlite3,forecast_features,297.0,pm25_lag_2d,REAL,Daily mean on t−2
+data/airscope-features.sqlite3,forecast_features,297.0,pm25_lag_7d,REAL,Daily mean on t−7
+data/airscope-features.sqlite3,forecast_features,297.0,pm25_past_7d_mean,REAL,Mean of available daily means on t−7 through t−1
+data/airscope-features.sqlite3,forecast_features,297.0,valid_days_past_7d,INTEGER,"Number of qualifying dates among t−7,…,t−1"
+data/airscope-features.sqlite3,forecast_features,297.0,target_season_sin,REAL,"sin(2π(j−1)/N), target ordinal j, year length N"
+data/airscope-features.sqlite3,forecast_features,297.0,target_season_cos,REAL,cos(2π(j−1)/N)
+data/airscope-features.sqlite3,forecast_features,297.0,target_is_weekend,INTEGER,"1 if target weekday is Saturday/Sunday, else 0"
+data/airscope-features.sqlite3,forecast_features,297.0,target_pm25_ug_m3,REAL,Continuous measured mean for t+1
+data/airscope-features.sqlite3,forecast_features,297.0,split,TEXT,"Chronological train, validation or historical test role"
+data/airscope-features.sqlite3,dataset,1.0,location_id,INTEGER,"OpenAQ location ID, categorical identifier"
+data/airscope-features.sqlite3,dataset,1.0,sensor_id,INTEGER,"OpenAQ instrument parameter stream, categorical ID"
+data/airscope-features.sqlite3,dataset,1.0,parameter_id,INTEGER,OpenAQ PM₂.₅ parameter ID (2)
+data/airscope-features.sqlite3,dataset,1.0,station,TEXT,Human-readable station name
+data/airscope-features.sqlite3,dataset,1.0,timezone,TEXT,IANA time zone
+data/airscope-features.sqlite3,dataset,1.0,units,TEXT,Measurement unit (µg/m³)
+data/airscope-features.sqlite3,dataset,1.0,provider,TEXT,Measurement attribution
+data/airscope-features.sqlite3,dataset,1.0,license,TEXT,Recorded data license
+data/airscope-features.sqlite3,dataset,1.0,source_url,TEXT,OpenAQ source locator
+data/airscope-features.sqlite3,dataset,1.0,start_local_date,TEXT,First included local calendar day
+data/airscope-features.sqlite3,dataset,1.0,end_local_date_inclusive,TEXT,Last included day
+data/airscope-features.sqlite3,dataset,1.0,imported_at_utc,TEXT,"Import timestamp, UTC"
+data/airscope-features.sqlite3,dataset,1.0,snapshot_kind,TEXT,Source mode
+data/airscope-features.sqlite3,predictors,10.0,predictor,TEXT,Ordered feature name
+data/airscope.sqlite3,dataset,1.0,location_id,INTEGER,"OpenAQ location ID, categorical identifier"
+data/airscope.sqlite3,dataset,1.0,sensor_id,INTEGER,"OpenAQ instrument parameter stream, categorical ID"
+data/airscope.sqlite3,dataset,1.0,parameter_id,INTEGER,OpenAQ PM₂.₅ parameter ID (2)
+data/airscope.sqlite3,dataset,1.0,station,TEXT,Human-readable station name
+data/airscope.sqlite3,dataset,1.0,timezone,TEXT,IANA time zone
+data/airscope.sqlite3,dataset,1.0,units,TEXT,Measurement unit (µg/m³)
+data/airscope.sqlite3,dataset,1.0,provider,TEXT,Measurement attribution
+data/airscope.sqlite3,dataset,1.0,license,TEXT,Recorded data license
+data/airscope.sqlite3,dataset,1.0,source_url,TEXT,OpenAQ source locator
+data/airscope.sqlite3,dataset,1.0,start_local_date,TEXT,First included local calendar day
+data/airscope.sqlite3,dataset,1.0,end_local_date_inclusive,TEXT,Last included day
+data/airscope.sqlite3,dataset,1.0,imported_at_utc,TEXT,"Import timestamp, UTC"
+data/airscope.sqlite3,source_records,45557.0,period_end_utc,TEXT,Exclusive end of source period
+data/airscope.sqlite3,source_records,45557.0,units,TEXT,Measurement unit (µg/m³)
+data/airscope.sqlite3,source_records,45557.0,value,TEXT,Source concentration before numeric validation
+data/airscope.sqlite3,source_records,45557.0,source_file,TEXT,Original source member name
+data/airscope.sqlite3,hourly_pm25,14453.0,hour_start_utc,TEXT,Start of aggregated hour in UTC
+data/airscope.sqlite3,hourly_pm25,14453.0,local_date,TEXT,Yerevan calendar date
+data/airscope.sqlite3,hourly_pm25,14453.0,local_hour,INTEGER,"Hour beginning, 0–23"
+data/airscope.sqlite3,hourly_pm25,14453.0,pm25_ug_m3,REAL,Mean of retained records in an hourly bin
+data/airscope.sqlite3,hourly_pm25,14453.0,supporting_records,INTEGER,Source records in hourly bin
+data/airscope.sqlite3,daily_pm25,853.0,local_date,TEXT,Yerevan calendar date
+data/airscope.sqlite3,daily_pm25,853.0,valid_hours,INTEGER,Count of measured hourly bins
+data/airscope.sqlite3,daily_pm25,853.0,pm25_daily_ug_m3,REAL,Daily mean if ≥18 measured hours
+data/airscope.sqlite3,daily_pm25,853.0,valid_hours_through_22,INTEGER,Measured hours starting before 22:00
+data/airscope.sqlite3,daily_pm25,853.0,pm25_through_22_ug_m3,REAL,Cutoff mean if ≥17 eligible hours
+data/stations/2960645/features.sqlite3,forecast_features,295.0,issue_date,TIMESTAMP,Local issue day t
+data/stations/2960645/features.sqlite3,forecast_features,295.0,issue_time,TIMESTAMP,23:00 local on issue date
+data/stations/2960645/features.sqlite3,forecast_features,295.0,target_date,TIMESTAMP,Next local calendar day
+data/stations/2960645/features.sqlite3,forecast_features,295.0,target_period_end,TIMESTAMP,Midnight after the target day
+data/stations/2960645/features.sqlite3,forecast_features,295.0,persistence_ug_m3,REAL,Mean of eligible issue-day hours
+data/stations/2960645/features.sqlite3,forecast_features,295.0,hours_through_22,INTEGER,Count of observed eligible hours
+data/stations/2960645/features.sqlite3,forecast_features,295.0,pm25_lag_1d,REAL,Daily mean on t−1
+data/stations/2960645/features.sqlite3,forecast_features,295.0,pm25_lag_2d,REAL,Daily mean on t−2
+data/stations/2960645/features.sqlite3,forecast_features,295.0,pm25_lag_7d,REAL,Daily mean on t−7
+data/stations/2960645/features.sqlite3,forecast_features,295.0,pm25_past_7d_mean,REAL,Mean of available daily means on t−7 through t−1
+data/stations/2960645/features.sqlite3,forecast_features,295.0,valid_days_past_7d,INTEGER,"Number of qualifying dates among t−7,…,t−1"
+data/stations/2960645/features.sqlite3,forecast_features,295.0,target_season_sin,REAL,"sin(2π(j−1)/N), target ordinal j, year length N"
+data/stations/2960645/features.sqlite3,forecast_features,295.0,target_season_cos,REAL,cos(2π(j−1)/N)
+data/stations/2960645/features.sqlite3,forecast_features,295.0,target_is_weekend,INTEGER,"1 if target weekday is Saturday/Sunday, else 0"
+data/stations/2960645/features.sqlite3,forecast_features,295.0,target_pm25_ug_m3,REAL,Continuous measured mean for t+1
+data/stations/2960645/features.sqlite3,forecast_features,295.0,split,TEXT,"Chronological train, validation or historical test role"
+data/stations/2960645/features.sqlite3,dataset,1.0,location_id,INTEGER,"OpenAQ location ID, categorical identifier"
+data/stations/2960645/features.sqlite3,dataset,1.0,sensor_id,INTEGER,"OpenAQ instrument parameter stream, categorical ID"
+data/stations/2960645/features.sqlite3,dataset,1.0,parameter_id,INTEGER,OpenAQ PM₂.₅ parameter ID (2)
+data/stations/2960645/features.sqlite3,dataset,1.0,station,TEXT,Human-readable station name
+data/stations/2960645/features.sqlite3,dataset,1.0,timezone,TEXT,IANA time zone
+data/stations/2960645/features.sqlite3,dataset,1.0,units,TEXT,Measurement unit (µg/m³)
+data/stations/2960645/features.sqlite3,dataset,1.0,provider,TEXT,Measurement attribution
+data/stations/2960645/features.sqlite3,dataset,1.0,license,TEXT,Recorded data license
+data/stations/2960645/features.sqlite3,dataset,1.0,source_url,TEXT,OpenAQ source locator
+data/stations/2960645/features.sqlite3,dataset,1.0,start_local_date,TEXT,First included local calendar day
+data/stations/2960645/features.sqlite3,dataset,1.0,end_local_date_inclusive,TEXT,Last included day
+data/stations/2960645/features.sqlite3,dataset,1.0,imported_at_utc,TEXT,"Import timestamp, UTC"
+data/stations/2960645/features.sqlite3,dataset,1.0,snapshot_kind,TEXT,Source mode
+data/stations/2960645/features.sqlite3,predictors,10.0,predictor,TEXT,Ordered feature name
+data/stations/2960645/observations.sqlite3,daily_pm25,853.0,local_date,TEXT,Yerevan calendar date
+data/stations/2960645/observations.sqlite3,daily_pm25,853.0,valid_hours,INTEGER,Count of measured hourly bins
+data/stations/2960645/observations.sqlite3,daily_pm25,853.0,pm25_daily_ug_m3,REAL,Daily mean if ≥18 measured hours
+data/stations/2960645/observations.sqlite3,daily_pm25,853.0,valid_hours_through_22,INTEGER,Measured hours starting before 22:00
+data/stations/2960645/observations.sqlite3,daily_pm25,853.0,pm25_through_22_ug_m3,REAL,Cutoff mean if ≥17 eligible hours
+data/stations/2960665/features.sqlite3,forecast_features,302.0,issue_date,TIMESTAMP,Local issue day t
+data/stations/2960665/features.sqlite3,forecast_features,302.0,issue_time,TIMESTAMP,23:00 local on issue date
+data/stations/2960665/features.sqlite3,forecast_features,302.0,target_date,TIMESTAMP,Next local calendar day
+data/stations/2960665/features.sqlite3,forecast_features,302.0,target_period_end,TIMESTAMP,Midnight after the target day
+data/stations/2960665/features.sqlite3,forecast_features,302.0,persistence_ug_m3,REAL,Mean of eligible issue-day hours
+data/stations/2960665/features.sqlite3,forecast_features,302.0,hours_through_22,INTEGER,Count of observed eligible hours
+data/stations/2960665/features.sqlite3,forecast_features,302.0,pm25_lag_1d,REAL,Daily mean on t−1
+data/stations/2960665/features.sqlite3,forecast_features,302.0,pm25_lag_2d,REAL,Daily mean on t−2
+data/stations/2960665/features.sqlite3,forecast_features,302.0,pm25_lag_7d,REAL,Daily mean on t−7
+data/stations/2960665/features.sqlite3,forecast_features,302.0,pm25_past_7d_mean,REAL,Mean of available daily means on t−7 through t−1
+data/stations/2960665/features.sqlite3,forecast_features,302.0,valid_days_past_7d,INTEGER,"Number of qualifying dates among t−7,…,t−1"
+data/stations/2960665/features.sqlite3,forecast_features,302.0,target_season_sin,REAL,"sin(2π(j−1)/N), target ordinal j, year length N"
+data/stations/2960665/features.sqlite3,forecast_features,302.0,target_season_cos,REAL,cos(2π(j−1)/N)
+data/stations/2960665/features.sqlite3,forecast_features,302.0,target_is_weekend,INTEGER,"1 if target weekday is Saturday/Sunday, else 0"
+data/stations/2960665/features.sqlite3,forecast_features,302.0,target_pm25_ug_m3,REAL,Continuous measured mean for t+1
+data/stations/2960665/features.sqlite3,forecast_features,302.0,split,TEXT,"Chronological train, validation or historical test role"
+data/stations/2960665/features.sqlite3,dataset,1.0,location_id,INTEGER,"OpenAQ location ID, categorical identifier"
+data/stations/2960665/features.sqlite3,dataset,1.0,sensor_id,INTEGER,"OpenAQ instrument parameter stream, categorical ID"
+data/stations/2960665/features.sqlite3,dataset,1.0,parameter_id,INTEGER,OpenAQ PM₂.₅ parameter ID (2)
+data/stations/2960665/features.sqlite3,dataset,1.0,station,TEXT,Human-readable station name
+data/stations/2960665/features.sqlite3,dataset,1.0,timezone,TEXT,IANA time zone
+data/stations/2960665/features.sqlite3,dataset,1.0,units,TEXT,Measurement unit (µg/m³)
+data/stations/2960665/features.sqlite3,dataset,1.0,provider,TEXT,Measurement attribution
+data/stations/2960665/features.sqlite3,dataset,1.0,license,TEXT,Recorded data license
+data/stations/2960665/features.sqlite3,dataset,1.0,source_url,TEXT,OpenAQ source locator
+data/stations/2960665/features.sqlite3,dataset,1.0,start_local_date,TEXT,First included local calendar day
+data/stations/2960665/features.sqlite3,dataset,1.0,end_local_date_inclusive,TEXT,Last included day
+data/stations/2960665/features.sqlite3,dataset,1.0,imported_at_utc,TEXT,"Import timestamp, UTC"
+data/stations/2960665/features.sqlite3,dataset,1.0,snapshot_kind,TEXT,Source mode
+data/stations/2960665/features.sqlite3,predictors,10.0,predictor,TEXT,Ordered feature name
+data/stations/2960665/observations.sqlite3,daily_pm25,853.0,local_date,TEXT,Yerevan calendar date
+data/stations/2960665/observations.sqlite3,daily_pm25,853.0,valid_hours,INTEGER,Count of measured hourly bins
+data/stations/2960665/observations.sqlite3,daily_pm25,853.0,pm25_daily_ug_m3,REAL,Daily mean if ≥18 measured hours
+data/stations/2960665/observations.sqlite3,daily_pm25,853.0,valid_hours_through_22,INTEGER,Measured hours starting before 22:00
+data/stations/2960665/observations.sqlite3,daily_pm25,853.0,pm25_through_22_ug_m3,REAL,Cutoff mean if ≥17 eligible hours
+data/raw/<id>.zip,CSV member,,location_id,CSV text,Station OpenAQ ID
+data/raw/<id>.zip,CSV member,,sensors_id,CSV text,Sensor OpenAQ ID
+data/raw/<id>.zip,CSV member,,sensor_id,CSV text,Alternate source spelling of sensor ID
+data/raw/<id>.zip,CSV member,,location,CSV text,Provider station label
+data/raw/<id>.zip,CSV member,,datetime,CSV text,Offset-bearing source period end
+data/raw/<id>.zip,CSV member,,lat,CSV text,Latitude in degrees
+data/raw/<id>.zip,CSV member,,lon,CSV text,Longitude in degrees
+data/raw/<id>.zip,CSV member,,parameter,CSV text,Parameter short name; pm25 retained
+data/raw/<id>.zip,CSV member,,units,CSV text,Provider unit
+data/raw/<id>.zip,CSV member,,value,CSV text,Concentration before validation

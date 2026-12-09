@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "status": "tuned_archive_replay",
+  "station": "32 Aram Street, Yerevan",
+  "sensor_id": 10141051,
+  "location_id": 2960639,
+  "timezone": "Asia/Yerevan",
+  "units": "\u00b5g/m\u00b3",
+  "data_source": "https://openaq-data-archive.s3.amazonaws.com/records/csv.gz/locationid=2960639/",
+  "provider": "Clarity via OpenAQ",
+  "input_imported_at_utc": "2026-12-02T22:43:27.908597+00:00",
+  "selection": {
+    "model": "Linear regression",
+    "criterion": "validation MAE after training-only temporal Grid Search"
+  },
+  "split_sizes": {
+    "train": 236,
+    "validation": 33,
+    "test": 28
+  },
+  "metrics": {
+    "train": [
+      {
+        "model": "Persistence",
+        "n": 236,
+        "mae": 8.84461997571975,
+        "mse": 202.56290876781415,
+        "rmse": 14.232459687904061,
+        "r2": 0.7682439198069533
+      },
+      {
+        "model": "Linear regression",
+        "n": 236,
+        "mae": 8.368274212784664,
+        "mse": 163.49958831111644,
+        "rmse": 12.78669575422503,
+        "r2": 0.8129370084056474
+      },
+      {
+        "model": "Random forest",
+        "n": 236,
+        "mae": 4.893500984118705,
+        "mse": 56.47814079126566,
+        "rmse": 7.515193995584256,
+        "r2": 0.9353822839235684
+      },
+      {
+        "model": "Histogram gradient boosting",
+        "n": 236,
+        "mae": 5.575218361433287,
+        "mse": 82.97524798270383,
+        "rmse": 9.109075034420554,
+        "r2": 0.9050664391497276
+      }
+    ],
+    "validation": [
+      {
+        "model": "Persistence",
+        "n": 33,
+        "mae": 21.429518210674,
+        "mse": 1082.5810086131817,
+        "rmse": 32.90259881245221,
+        "r2": 0.566845732986403
+      },
+      {
+        "model": "Linear regression",
+        "n": 33,
+        "mae": 21.101959796373375,
+        "mse": 945.4643228262271,
+        "rmse": 30.74840358175083,
+        "r2": 0.6217078422002582
+      },
+      {
+        "model": "Random forest",
+        "n": 33,
+        "mae": 23.04866094755983,
+        "mse": 1355.501933004189,
+        "rmse": 36.817141836435226,
+        "r2": 0.4576466411709097
+      },
+      {
+        "model": "Histogram gradient boosting",
+        "n": 33,
+        "mae": 21.9496539239629,
+        "mse": 1295.8908002096593,
+        "rmse": 35.998483304295746,
+        "r2": 0.4814978045721059
+      }
+    ],
+    "test": [
+      {
+        "model": "Persistence",
+        "n": 28,
+        "mae": 3.111172306453497,
+        "mse": 32.99903978231903,
+        "rmse": 5.7444790697084995,
+        "r2": 0.6332906310374595
+      },
+      {
+        "model": "Linear regression",
+        "n": 28,
+        "mae": 3.7618205656002126,
+        "mse": 34.97605309866509,
+        "rmse": 5.914055554242376,
+        "r2": 0.6113206188658855
+      },
+      {
+        "model": "Random forest",
+        "n": 28,
+        "mae": 2.9907897052634658,
+        "mse": 25.083345409302247,
+        "rmse": 5.008327606028009,
+        "r2": 0.7212555932781071
+      },
+      {
+        "model": "Histogram gradient boosting",
+        "n": 28,
+        "mae": 3.06837722051706,
+        "mse": 26.046159461793675,
+        "rmse": 5.103543814036838,
+        "r2": 0.7105561021430172
+      }
+    ],
+    "later": [
+      {
+        "model": "Persistence",
+        "n": 3,
+        "mae": 51.25500141507959,
+        "mse": 3537.389299856801,
+        "rmse": 59.475955644754464,
+        "r2": -2.1159849375906012
+      },
+      {
+        "model": "Linear regression",
+        "n": 3,
+        "mae": 47.92781882814092,
+        "mse": 2850.5146617457613,
+        "rmse": 53.390211291450804,
+        "r2": -1.5109367382155323
+      },
+      {
+        "model": "Random forest",
+        "n": 3,
+        "mae": 40.576850539644894,
+        "mse": 2183.395043089969,
+        "rmse": 46.726812892492134,
+        "r2": -0.9232901697740026
+      },
+      {
+        "model": "Histogram gradient boosting",
+        "n": 3,
+        "mae": 53.38032976262906,
+        "mse": 3139.4820540887795,
+        "rmse": 56.03108114331526,
+        "r2": -1.7654798392624338
+      }
+    ]
+  },
+  "monthly_test_mae": [
+    {
+      "month": "2026-07",
+      "Persistence": 0.3412569444444422,
+      "Linear regression": 5.067655016426693,
+      "Random forest": 0.5694120535552134,
+      "Histogram gradient boosting": 0.23438813134298542,
+      "n": 2
+    },
+    {
+      "month": "2026-08",
+      "Persistence": 1.3595132665665943,
+      "Linear regression": 4.20737084905532,
+      "Random forest": 1.2504231428945456,
+      "Histogram gradient boosting": 1.3814725795067215,
+      "n": 5
+    },
+    {
+      "month": "2026-09",
+      "Persistence": 2.402527331384749,
+      "Linear regression": 2.6192686814856985,
+      "Random forest": 2.4886585625609325,
+      "Histogram gradient boosting": 2.6056016394039583,
+      "n": 15
+    },
+    {
+      "month": "2026-10",
+      "Persistence": 3.4635809127286827,
+      "Linear regression": 2.060182546860914,
+      "Random forest": 3.5862340142789932,
+      "Histogram gradient boosting": 3.6138235047038427,
+      "n": 5
+    },
+    {
+      "month": "2026-11",
+      "Persistence": 26.276929824561407,
+      "Linear regression": 24.568868602085935,
+      "Random forest": 21.09012341598494,
+      "Histogram gradient boosting": 21.3852808996795,
+      "n": 1
+    }
+  ],
+  "validation_permutation": [],
+  "held_out_examples": [
+    {
+      "target_date": "2026-07-14",
+      "measured_ug_m3": 19.974916666666665,
+      "prediction_Persistence": 20.2475,
+      "prediction_Linear regression": 14.93067017631651,
+      "prediction_Random forest": 19.0352926103878,
+      "prediction_Histogram gradient boosting": 19.560367275237493
+    },
+    {
+      "target_date": "2026-07-15",
+      "measured_ug_m3": 19.171736111111112,
+      "prediction_Persistence": 19.581666666666663,
+      "prediction_Linear regression": 14.08067256860788,
+      "prediction_Random forest": 18.972536060279552,
+      "prediction_Histogram gradient boosting": 19.117509239854314
+    },
+    {
+      "target_date": "2026-08-15",
+      "measured_ug_m3": 15.153680555555555,
+      "prediction_Persistence": 14.189313725490196,
+      "prediction_Linear regression": 7.349755477999141,
+      "prediction_Random forest": 14.008144861035394,
+      "prediction_Histogram gradient boosting": 14.177516609175372
+    },
+    {
+      "target_date": "2026-08-16",
+      "measured_ug_m3": 14.585657894736842,
+      "prediction_Persistence": 14.925530303030303,
+      "prediction_Linear regression": 11.99380284791521,
+      "prediction_Random forest": 14.111171271009475,
+      "prediction_Histogram gradient boosting": 14.230126055234619
+    },
+    {
+      "target_date": "2026-08-25",
+      "measured_ug_m3": 21.03121212121212,
+      "prediction_Persistence": 22.59661764705882,
+      "prediction_Linear regression": 17.015514664250446,
+      "prediction_Random forest": 19.186253907109247,
+      "prediction_Histogram gradient boosting": 18.4315800883418
+    },
+    {
+      "target_date": "2026-08-26",
+      "measured_ug_m3": 19.408333333333335,
+      "prediction_Persistence": 20.944583333333334,
+      "prediction_Linear regression": 15.778524760965357,
+      "prediction_Random forest": 19.16626952676855,
+      "prediction_Histogram gradient boosting": 18.4315800883418
+    },
+    {
+      "target_date": "2026-08-31",
+      "measured_ug_m3": 15.575583333333332,
+      "prediction_Persistence": 17.967254901960786,
+      "prediction_Linear regression": 12.580015241764428,
+      "prediction_Random forest": 18.12065470889087,
+      "prediction_Histogram gradient boosting": 17.574865167122677
+    },
+    {
+      "target_date": "2026-09-01",
+      "measured_ug_m3": 16.03219298245614,
+      "prediction_Persistence": 15.723796296296294,
+      "prediction_Linear regression": 17.411832296944965,
+      "prediction_Random forest": 15.905441772052287,
+      "prediction_Histogram gradient boosting": 15.964282527354674
+    },
+    {
+      "target_date": "2026-09-04",
+      "measured_ug_m3": 14.388499999999999,
+      "prediction_Persistence": 13.68226851851852,
+      "prediction_Linear regression": 12.273274289500586,
+      "prediction_Random forest": 14.155712133414708,
+      "prediction_Histogram gradient boosting": 14.23617278169088
+    },
+    {
+      "target_date": "2026-09-05",
+      "measured_ug_m3": 13.421140350877193,
+      "prediction_Persistence": 14.16425925925926,
+      "prediction_Linear regression": 15.028174129978664,
+      "prediction_Random forest": 14.037679812920546,
+      "prediction_Histogram gradient boosting": 14.027190168919567
+    },
+    {
+      "target_date": "2026-09-06",
+      "measured_ug_m3": 15.501096491228068,
+      "prediction_Persistence": 13.559814814814814,
+      "prediction_Linear regression": 13.191486399499698,
+      "prediction_Random forest": 14.041813426338562,
+      "prediction_Histogram gradient boosting": 14.288782227750128
+    },
+    {
+      "target_date": "2026-09-07",
+      "measured_ug_m3": 12.140992063492064,
+      "prediction_Persistence": 15.52449074074074,
+      "prediction_Linear regression": 18.23238028732817,
+      "prediction_Random forest": 15.789657446436088,
+      "prediction_Histogram gradient boosting": 16.041580231560634
+    },
+    {
+      "target_date": "2026-09-08",
+      "measured_ug_m3": 6.868625,
+      "prediction_Persistence": 12.68907894736842,
+      "prediction_Linear regression": 15.050181795313211,
+      "prediction_Random forest": 13.998228330662412,
+      "prediction_Histogram gradient boosting": 14.272719354907556
+    },
+    {
+      "target_date": "2026-09-14",
+      "measured_ug_m3": 16.09568181818182,
+      "prediction_Persistence": 14.9305,
+      "prediction_Linear regression": 16.655333688345348,
+      "prediction_Random forest": 14.11154266293984,
+      "prediction_Histogram gradient boosting": 13.97458072286032
+    },
+    {
+      "target_date": "2026-09-15",
+      "measured_ug_m3": 19.80391304347826,
+      "prediction_Persistence": 15.705875,
+      "prediction_Linear regression": 21.34854966551634,
+      "prediction_Random forest": 15.77464046589247,
+      "prediction_Histogram gradient boosting": 15.617502958817314
+    },
+    {
+      "target_date": "2026-09-16",
+      "measured_ug_m3": 23.417105263157897,
+      "prediction_Persistence": 18.35920634920635,
+      "prediction_Linear regression": 23.548799031267237,
+      "prediction_Random forest": 18.694902150668817,
+      "prediction_Histogram gradient boosting": 17.856225540693256
+    },
+    {
+      "target_date": "2026-09-21",
+      "measured_ug_m3": 19.238650793650795,
+      "prediction_Persistence": 15.788999999999998,
+      "prediction_Linear regression": 17.037794878504307,
+      "prediction_Random forest": 15.982240727355164,
+      "prediction_Histogram gradient boosting": 16.005033658343958
+    },
+    {
+      "target_date": "2026-09-22",
+      "measured_ug_m3": 21.028636363636362,
+      "prediction_Persistence": 18.544833333333333,
+      "prediction_Linear regression": 23.238744681925773,
+      "prediction_Random forest": 18.27834002485698,
+      "prediction_Histogram gradient boosting": 17.547230444997215
+    },
+    {
+      "target_date": "2026-09-23",
+      "measured_ug_m3": 24.382041666666666,
+      "prediction_Persistence": 21.140333333333334,
+      "prediction_Linear regression": 24.378744367470226,
+      "prediction_Random forest": 19.379629627743512,
+      "prediction_Histogram gradient boosting": 20.174519409209008
+    },
+    {
+      "target_date": "2026-09-24",
+      "measured_ug_m3": 21.133796296296296,
+      "prediction_Persistence": 23.80236111111111,
+      "prediction_Linear regression": 26.720946280905316,
+      "prediction_Random forest": 19.738726773837886,
+      "prediction_Histogram gradient boosting": 21.7833178946349
+    },
+    {
+      "target_date": "2026-09-27",
+      "measured_ug_m3": 21.01815789473684,
+      "prediction_Persistence": 21.137453703703706,
+      "prediction_Linear regression": 19.38505190411861,
+      "prediction_Random forest": 21.50682916271484,
+      "prediction_Histogram gradient boosting": 18.9507917922439
+    },
+    {
+      "target_date": "2026-09-28",
+      "measured_ug_m3": 19.567824074074075,
+      "prediction_Persistence": 20.418611111111108,
+      "prediction_Linear regression": 23.30190061322162,
+      "prediction_Random forest": 19.080050032939962,
+      "prediction_Histogram gradient boosting": 19.800740472544152
+    },
+    {
+      "target_date": "2026-10-01",
+      "measured_ug_m3": 19.307666666666666,
+      "prediction_Persistence": 11.410541666666667,
+      "prediction_Linear regression": 13.911345742079167,
+      "prediction_Random forest": 13.231291525615493,
+      "prediction_Histogram gradient boosting": 13.671933389690935
+    },
+    {
+      "target_date": "2026-10-04",
+      "measured_ug_m3": 14.455198412698413,
+      "prediction_Persistence": 13.656064814814815,
+      "prediction_Linear regression": 14.553722344414263,
+      "prediction_Random forest": 14.16821432135451,
+      "prediction_Histogram gradient boosting": 14.23617278169088
+    },
+    {
+      "target_date": "2026-10-05",
+      "measured_ug_m3": 17.356712962962963,
+      "prediction_Persistence": 12.987149122807017,
+      "prediction_Linear regression": 19.956701223373738,
+      "prediction_Random forest": 14.104612262525118,
+      "prediction_Histogram gradient boosting": 14.027190168919567
+    },
+    {
+      "target_date": "2026-10-12",
+      "measured_ug_m3": 21.78213768115942,
+      "prediction_Persistence": 19.910555555555554,
+      "prediction_Linear regression": 23.754385792415363,
+      "prediction_Random forest": 19.64589551213873,
+      "prediction_Histogram gradient boosting": 19.177543628864925
+    },
+    {
+      "target_date": "2026-10-15",
+      "measured_ug_m3": 30.441750000000003,
+      "prediction_Persistence": 28.061249999999998,
+      "prediction_Linear regression": 30.2079184936655,
+      "prediction_Random forest": 24.262282030458646,
+      "prediction_Histogram gradient boosting": 24.161508230801942
+    },
+    {
+      "target_date": "2026-11-28",
+      "measured_ug_m3": 63.589999999999996,
+      "prediction_Persistence": 37.31307017543859,
+      "prediction_Linear regression": 39.02113139791406,
+      "prediction_Random forest": 42.499876584015055,
+      "prediction_Histogram gradient boosting": 42.204719100320496
+    }
+  ],
+  "limitations": [
+    "The errors describe one station and only test dates with sufficient observations.",
+    "Historical timestamps establish measurement periods. Actual API arrival times are unverified.",
+    "Missing periods can bias which conditions are represented in the test set.",
+    "No archived weather forecasts were used in this run."
+  ],
+  "feature_count": 10,
+  "model_sha256": "98ac34678ecb211cb6ee3a11fdec8f469e4169248448f546c8245903129966a6"
+}

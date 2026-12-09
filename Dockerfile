@@ -12,7 +12,8 @@ COPY requirements-web.txt ./requirements-web.txt
 RUN python -m pip install --upgrade pip && \
     python -m pip install -r requirements-web.txt
 
-COPY --chown=airscope:airscope app.py ./app.py
+COPY --chown=airscope:airscope app.py forecast_data.py ./
+RUN mkdir -p /app/instance && chown airscope:airscope /app/instance
 COPY --chown=airscope:airscope templates ./templates
 COPY --chown=airscope:airscope static ./static
 COPY --chown=airscope:airscope data ./data

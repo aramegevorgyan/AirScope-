@@ -1,0 +1,11 @@
+name,definition,source,availability,purpose,limitation
+persistence_ug_m3,Mean of eligible issue-day hours,Clarity hourly,Intervals ended by 22:00; ≥17 hours,Current level and baseline,Coverage can omit high hours
+hours_through_22,Count of observed eligible hours,Clarity hourly,At snapshot,Input completeness,Count does not reveal which hours are absent
+pm25_lag_1d,Daily mean on t−1,Clarity daily,Prior midnight,Recent history,Null below 18 hours
+pm25_lag_2d,Daily mean on t−2,Clarity daily,Prior midnight,Recent history,Null below 18 hours
+pm25_lag_7d,Daily mean on t−7,Clarity daily,Prior midnight,Recent history,Null below 18 hours
+pm25_past_7d_mean,Mean of available daily means on t−7 through t−1,Clarity daily,Prior midnight; ≥3 valid days,Smooth background,Unequal contributing dates
+valid_days_past_7d,"Number of qualifying dates among t−7,…,t−1",Clarity daily,Prior midnight,Window support,Coverage may change seasonally
+target_season_sin,"sin(2π(j−1)/N), target ordinal j, year length N",Calendar,Known at issue,Annual periodicity,Smooth fixed annual cycle
+target_season_cos,cos(2π(j−1)/N),Calendar,Known at issue,Complementary phase,Phase is not weather
+target_is_weekend,"1 if target weekday is Saturday/Sunday, else 0",Calendar,Known at issue,Day type,No holiday/event calendar

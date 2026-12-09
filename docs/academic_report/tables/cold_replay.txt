@@ -1,0 +1,2 @@
+All controller steps completed.
+COLD REPLAY PASSED: rebuilt all derived files with the three raw ZIPs and historical comparison reports; all station selections, validation MAEs, historical and later MAEs matched.

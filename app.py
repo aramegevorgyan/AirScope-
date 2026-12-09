@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import math
 import os
 import re
 import sqlite3
+from contextlib import closing
+from forecast_data import daily_from_hours, features_from_daily
 import threading
 import time
 from copy import deepcopy
@@ -90,20 +93,15 @@ STATIONS = {
 
 def station_paths(station_id: str) -> dict[str, Path]:
     station = STATIONS[station_id]
-    if station.get("root"):
-        return {
-            "report": REPORT_PATH,
-            "features": FEATURE_DB,
-            "observations": OBSERVATION_DB,
-            "model": MODEL_PATH,
-        }
     folder = DATA_DIR / "stations" / station_id
-    return {
-        "report": folder / "evaluation.json",
-        "features": folder / "features.sqlite3",
-        "observations": folder / "observations.sqlite3",
-        "model": folder / "model.joblib",
-    }
+    paths = ({"report": REPORT_PATH, "features": FEATURE_DB, "observations": OBSERVATION_DB, "model": MODEL_PATH}
+             if station.get("root") else
+             {"report": folder / "evaluation.json", "features": folder / "features.sqlite3",
+              "observations": folder / "observations.sqlite3", "model": folder / "model.joblib"})
+    release = DATA_DIR / "academic_models" / station_id
+    if SOURCE == "archive" and os.environ.get("AIRSCOPE_MODEL_VERSION", "tuned") == "tuned" and (release / "evaluation.json").is_file() and (release / "model.joblib").is_file():
+        paths.update(report=release / "evaluation.json", model=release / "model.joblib")
+    return paths
 
 
 def station_status(station_id: str) -> dict[str, Any]:
@@ -229,7 +227,8 @@ def fetch_live_station_data(station_id: str, *, force_refresh: bool = False) -> 
             except (TypeError, ValueError):
                 continue
             if (
-                end_local - start_local_hour != timedelta(hours=1)
+                start_local_hour.minute != 0 or start_local_hour.second != 0 or start_local_hour.microsecond != 0
+                or end_local > now_local or end_local - start_local_hour != timedelta(hours=1)
                 or not math.isfinite(numeric)
                 or numeric < 0
             ):
@@ -284,6 +283,9 @@ def fetch_live_station_data(station_id: str, *, force_refresh: bool = False) -> 
                 "conflicting_hours": conflicts,
             },
         }
+        fetched = datetime.fromisoformat(state["fetched_at"])
+        if fetched.hour == 22 and hourly:
+            save_cutoff_snapshot(station_id, fetched, hourly)
         with _live_cache_lock:
             _live_cache[station_id] = (time.monotonic(), deepcopy(state))
         return state
@@ -295,8 +297,26 @@ def fetch_live_station_data(station_id: str, *, force_refresh: bool = False) -> 
         )
 
 
+def snapshot_path(station_id, day):
+    folder = Path(os.environ.get("AIRSCOPE_SNAPSHOT_DIR", app.instance_path))
+    return folder / f"{station_id}-{day}.json"
+
+
+def save_cutoff_snapshot(station_id, fetched, hourly):
+    """Retain the latest pre-issue response across Gunicorn workers."""
+    import tempfile
+    path = snapshot_path(station_id, fetched.date())
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as temp:
+            json.dump({"station": station_id, "fetched_at": fetched.isoformat(), "hourly": hourly}, temp)
+        os.replace(temp.name, path)
+    except OSError:
+        app.logger.exception("Could not save cutoff snapshot for %s", station_id)
+
+
 def make_live_forecast(station_id: str, report: dict[str, Any], live: dict[str, Any]) -> dict[str, Any]:
-    if live["status"] != "available":
+    if live["status"] != "available" and not snapshot_path(station_id, datetime.now(STATION_TIMEZONE).date()).is_file():
         return {"status": live["status"], "message": live["message"]}
     model_path = station_paths(station_id)["model"]
     if not model_path.is_file():
@@ -310,50 +330,34 @@ def make_live_forecast(station_id: str, report: dict[str, Any], live: dict[str, 
         }
 
     issue_day = now.date().isoformat()
-    through_cutoff = [row for row in live["hourly"] if row["local_date"] == issue_day and row["local_hour"] < 22]
-    if len(through_cutoff) < 17:
-        return {
-            "status": "waiting_for_coverage",
-            "message": f"Only {len(through_cutoff)} valid hours are available through 21:00; at least 17 are required for this forecast.",
-        }
-
-    daily_values: dict[str, float] = {}
-    date_groups: dict[str, list[float]] = {}
-    for row in live["hourly"]:
-        date_groups.setdefault(row["local_date"], []).append(row["value"])
-    for day, values in date_groups.items():
-        if len(values) >= 18:
-            daily_values[day] = math.fsum(values) / len(values)
-
-    current_mean = math.fsum(row["value"] for row in through_cutoff) / len(through_cutoff)
-    issue_date = now.date()
-    target_date = issue_date + timedelta(days=1)
-    lag_values = {
-        lag: daily_values.get((issue_date - timedelta(days=lag)).isoformat())
-        for lag in (1, 2, 7)
-    }
-    past_week = [
-        daily_values[(issue_date - timedelta(days=offset)).isoformat()]
-        for offset in range(1, 8)
-        if (issue_date - timedelta(days=offset)).isoformat() in daily_values
-    ]
-    year_days = 366 if (target_date.year % 4 == 0 and (target_date.year % 100 != 0 or target_date.year % 400 == 0)) else 365
-    phase = 2 * math.pi * (target_date.timetuple().tm_yday - 1) / year_days
-    values = {
-        "persistence_ug_m3": current_mean,
-        "hours_through_22": len(through_cutoff),
-        "pm25_lag_1d": lag_values[1],
-        "pm25_lag_2d": lag_values[2],
-        "pm25_lag_7d": lag_values[7],
-        "pm25_past_7d_mean": math.fsum(past_week) / len(past_week) if len(past_week) >= 3 else np.nan,
-        "valid_days_past_7d": len(past_week),
-        "target_season_sin": math.sin(phase),
-        "target_season_cos": math.cos(phase),
-        "target_is_weekend": int(target_date.weekday() >= 5),
-    }
+    issue = now.replace(hour=23, minute=0, second=0, microsecond=0)
     try:
-        artifact = joblib.load(model_path)
+        snapshot = json.loads(snapshot_path(station_id, issue_day).read_text())
+        fetched = datetime.fromisoformat(snapshot["fetched_at"])
+        if (snapshot["station"] != station_id or fetched.date() != issue.date()
+                or fetched.tzinfo is None or fetched > issue):
+            raise ValueError("Invalid issue-time snapshot")
+    except (OSError, KeyError, ValueError):
+        return {"status": "missing_cutoff_snapshot", "message": "No pre-23:00 snapshot was captured for this station today."}
+    rows = pd.DataFrame(snapshot["hourly"])
+    ends = pd.to_datetime(rows.period_end, utc=True)
+    measured = pd.Series(rows.value.to_numpy(), index=ends - pd.Timedelta(hours=1))
+    measured = measured.loc[ends.to_numpy() <= fetched]
+    daily = daily_from_hours(measured, issue.date() - timedelta(days=7), issue.date())
+    values = features_from_daily(daily).iloc[-1]
+    current_mean = values["persistence_ug_m3"]
+    if pd.isna(current_mean):
+        return {"status": "waiting_for_coverage", "message": "The saved snapshot has fewer than 17 eligible hours."}
+    target_date = issue.date() + timedelta(days=1)
+    try:
+        with model_path.open("rb") as stream:
+            if report.get("model_sha256") and hashlib.file_digest(stream,"sha256").hexdigest() != report["model_sha256"]:
+                raise ValueError("Forecast model and evaluation versions differ")
+            stream.seek(0)
+            artifact = joblib.load(stream)
         model_name = report["selection"]["model"]
+        if artifact["sensor_id"] != STATIONS[station_id]["sensor_id"] or artifact.get("model_name", artifact.get("selected_model")) != model_name:
+            raise ValueError("Report and model identity mismatch")
         predictors = artifact["predictors"]
         if model_name == "Persistence":
             prediction = current_mean
@@ -372,7 +376,9 @@ def make_live_forecast(station_id: str, report: dict[str, Any], live: dict[str, 
         "predicted": prediction,
         "model": model_name,
         "units": report["units"],
-        "hours_used": len(through_cutoff),
+        "snapshot_received_at": fetched.isoformat(),
+        "generated_at": now.isoformat(),
+        "hours_used": int(values["hours_through_22"]),
     }
 
 
@@ -380,14 +386,17 @@ def read_report(station_id: str = "2960639") -> dict[str, Any]:
     report_path = station_paths(station_id)["report"]
     if not report_path.is_file():
         raise FileNotFoundError(f"Evaluation report not found: {report_path.name}")
-    return json.loads(report_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    if str(report["location_id"]) != station_id or report["sensor_id"] != STATIONS[station_id]["sensor_id"]:
+        raise ValueError("Station report identity mismatch")
+    return report
 
 
 def read_latest_observation(station_id: str = "2960639") -> dict[str, Any]:
     observation_db = station_paths(station_id)["observations"]
     if not observation_db.is_file():
         return {"date": None, "value": None, "valid_hours": 0}
-    with sqlite3.connect(f"{observation_db.as_uri()}?mode=ro", uri=True) as db:
+    with closing(sqlite3.connect(f"{observation_db.as_uri()}?mode=ro", uri=True)) as db:
         row = db.execute(
             """SELECT local_date, pm25_daily_ug_m3, valid_hours
                FROM daily_pm25
@@ -403,7 +412,7 @@ def read_recent_history(station_id: str = "2960639", days: int = 90) -> list[dic
     observation_db = station_paths(station_id)["observations"]
     if not observation_db.is_file():
         return []
-    with sqlite3.connect(f"{observation_db.as_uri()}?mode=ro", uri=True) as db:
+    with closing(sqlite3.connect(f"{observation_db.as_uri()}?mode=ro", uri=True)) as db:
         rows = db.execute(
             """SELECT local_date, pm25_daily_ug_m3, valid_hours
                FROM daily_pm25 ORDER BY local_date DESC LIMIT ?""",
@@ -482,6 +491,7 @@ def verified_facts(
             "were not recorded."
         ),
     }
+    facts["uncertainty"] = "AirScope estimates a point value. Historical MAE and RMSE summarize past errors; no calibrated prediction interval is available."
     facts["metrics_explained"] = (
         "MAE is the average distance between a forecast and its measured daily mean. "
         "RMSE gives more weight to large misses. Both use the same units as PM₂.₅."
@@ -819,6 +829,10 @@ def explain_results(facts, question, history, comparison_context=None):
             if ranking:
                 rows.insert(0, ranking)
         return "\n\n".join(rows), list(facts), "ollama" if supported else "dashboard"
+    # Render quantitative station facts directly so even a plausible swap of two
+    # verified quantities cannot misattribute a measurement to a forecast.
+    if not concept_question and cited and numbers(answer):
+        return " ".join(cited.values()), ids, "dashboard"
     if verdict.get("supported") is True and quantities_match:
         return answer.strip(), ids, "ollama"
     if cited:
@@ -886,7 +900,7 @@ def index():
             selected_station={**STATIONS[station_id], "location_id": station_id},
             stations=statuses,
         )
-    except (FileNotFoundError, json.JSONDecodeError, KeyError) as error:
+    except (FileNotFoundError, ValueError, KeyError) as error:
         return render_template("setup.html", error=str(error)), 503
 
 

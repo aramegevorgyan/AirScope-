@@ -1,0 +1,17 @@
+{
+  "2960639": {
+    "source_prefix": "https://openaq-data-archive.s3.amazonaws.com/records/csv.gz/locationid=2960639/",
+    "sha256": "732145069fb4e72607aac2cde9db8d618c35d18c383360199994283048bc826f",
+    "files": 858
+  },
+  "2960645": {
+    "source_prefix": "https://openaq-data-archive.s3.amazonaws.com/records/csv.gz/locationid=2960645/",
+    "sha256": "4187099bdd7b70e124d2bc07aaa28fd84382d8fb5fb1e1a1364dc68531bf0bb9",
+    "files": 857
+  },
+  "2960665": {
+    "source_prefix": "https://openaq-data-archive.s3.amazonaws.com/records/csv.gz/locationid=2960665/",
+    "sha256": "4278b26fb93b383a194ea4ee1d88af209ac6b3c0a19e89fa54e97f690ee109c4",
+    "files": 856
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "git_head": "5f9410b430e8034e01b0fe184835bb67ea5df141",
+  "preexisting_changes": [
+    "01 through 06 had working-tree edits",
+    "two untracked project and presentation text guides"
+  ],
+  "sha256": {
+    "01_collect_and_import.ipynb": "942a248e75c66dc42c496225e6d2f819bd063b11b59d99a65747fad5446a37cc",
+    "02_clean_data.ipynb": "fca30093b466a56f06b4d0283cfe4ce8a695b47c8e43b6c5dcf06d3922cadd2e",
+    "03_explore_data.ipynb": "b18d6b450ed9a3eb885fc587b248fe199b00435d736d5d9672ede15ec3df15cb",
+    "04_prepare_features.ipynb": "5ddd46ed5f04f88e4507d93076713557eabae6f4238caac5528b3f7cc6ab0eb7",
+    "05_train_and_evaluate.ipynb": "fa7de5f84397313c15018c65cb824a13353164b3868863f0fe722d270cddcc87",
+    "06_explain_with_ollama.ipynb": "2497cfffb059301e26085923a47b86b50d354b9ea4c6e92b3ac618436a1e5971",
+    "07_build_station_models.ipynb": "6931f66fe302b580f03752a366d034f786c2e832b0c76ffd2f6d3b19697d02e4",
+    "data/airscope-evaluation.json": "71d3e419ef9c19c4214df6215ef33103ccc632212f555ef89e2e79986312d321",
+    "data/airscope-features.sqlite3": "8e29de50f0d92940c28a6de14fa12fe3650d704d8b096a561e2da81213cce7be",
+    "data/airscope-model.joblib": "1019b0a1072dc2d22fb7646f2240e54c9e4f56e542a4dcd29ad6bdf3b383df0d",
+    "data/airscope.sqlite3": "573ee4045ec62b3a377c242ab6c438f21d2deaabf4608217f5824b1b11d0188e",
+    "data/stations/2960645/evaluation.json": "096d9fdfb6370f7f84b5872409964b9819df1274a0923df5c97384a8aa420a09",
+    "data/stations/2960645/features.sqlite3": "bac560a0fb1e16ca4dc39add2f7800f52cde7976c958cb7d579244e4449b60bb",
+    "data/stations/2960645/model.joblib": "48835a8061ec222bd21dec607d1e62378a5cf80405254971960ef0a7065824a2",
+    "data/stations/2960645/observations.sqlite3": "2699a948a5cdf6611acc0a5609389dff1c3d5006842e8fc5aa94811701eeb7f1",
+    "data/stations/2960665/evaluation.json": "b1ec19e14389df44813a3e225f42e38cf321e570ac95ac9f28bb91d81b41f76d",
+    "data/stations/2960665/features.sqlite3": "4787fdf4991d7bb525bd150a080f5f03d04fac05c178db3b9a25417e918ac15e",
+    "data/stations/2960665/model.joblib": "c8854e9ead43cb8adc65d4b6a4a0c665b2e91e6ee50b7b29dd14a775c17dee4f",
+    "data/stations/2960665/observations.sqlite3": "938b3bd1478d823168e67675c96a898a4b99558554dd5e8934fdc7bb80c1ad09",
+    "main.ipynb": "10c3c4069715c0762e2bb241e7c6fe792185502074162518fe6686a00e9a9def"
+  }
+}

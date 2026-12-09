@@ -1,0 +1,7 @@
+street,model,settings,CV MAE,SD,CV RMSE,CV R²
+Aram,Histogram gradient boosting,"{'l2_regularization': 1.0, 'learning_rate': 0.03, 'max_leaf_nodes': 7}",20.094420631533804,10.670568800992326,27.299061211152065,-0.1738550388051778
+Aram,Random forest,"{'max_depth': 5, 'max_features': 1.0, 'min_samples_leaf': 2}",13.99176400671236,10.323598077202258,19.804534254132307,0.3683266188014989
+Arshakunyats,Histogram gradient boosting,"{'l2_regularization': 0.0, 'learning_rate': 0.03, 'max_leaf_nodes': 7}",17.92422211562069,15.86674786140605,23.102437129202094,-0.0929757507462465
+Arshakunyats,Random forest,"{'max_depth': 5, 'max_features': 1.0, 'min_samples_leaf': 2}",15.534540232369652,13.710332321527304,21.007504480213413,0.0315287568665732
+Rubinyants,Histogram gradient boosting,"{'l2_regularization': 1.0, 'learning_rate': 0.03, 'max_leaf_nodes': 15}",12.498658399510283,10.262682928910676,16.919380967975112,0.2333203101827967
+Rubinyants,Random forest,"{'max_depth': 5, 'max_features': 1.0, 'min_samples_leaf': 2}",11.159943865437652,8.621827669949097,15.4070842836857,0.3872621417923936

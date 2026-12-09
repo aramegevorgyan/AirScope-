@@ -1,0 +1,93 @@
+Historical edition — this guide describes the original fixed-parameter evaluation. For the current nine-notebook experiment, selected models and revised scores, use docs/academic_report/ACADEMIC_REPORT.md.
+
+AirScope | File guide and speaker notes
+
+The question to open with
+“At 11 p.m. in Yerevan, can I predict tomorrow’s average PM₂.₅ at a particular street sensor more accurately than simply repeating today’s available average?”
+
+There are two entry points. Open main.ipynb to reproduce the research. Start app.py to explore the saved results in a browser. Switching streets on the website selects a different sensor, model and report. Training happens in Jupyter. The website can use the fitted model to calculate a new forecast when enough recent readings are available.
+
+1. Follow one forecast through the notebooks
+
+main.ipynb — The controller. This is where you choose the data source, the steps to run and the additional stations to build. It passes settings to each child notebook, runs them in order with a Jupyter kernel, saves successful outputs and reports which stage failed if one stops. For a presentation, open the list called run_steps to show the whole workflow on one screen.
+
+01_collect_and_import.ipynb — Where the measurements come from. For Aram Street, this reads the OpenAQ archive or authenticated v3 API, normalizes timestamps and builds a SQLite database. It preserves the source records and produces hourly and daily tables. Credit Clarity as the data provider and OpenAQ as the platform. PM₂.₅ is the pollutant, and µg/m³ is the unit.
+
+02_clean_data.ipynb — Which readings can we trust? It rebuilds the cleaned series from source records and checks it against the imported tables. It checks units, rejects negative and non-finite readings, collapses identical duplicates and excludes conflicting values at the same timestamp. It creates a full calendar so gaps stay visible. Zero valid hours means a missing day. One to seventeen means an incomplete day. At least eighteen qualify for a measured daily target. Filling an unknown target would give the model an invented answer to train or test against.
+
+03_explore_data.ipynb — Which dates can become forecast examples? It reads the observation database, plots daily coverage and pairs an issue day with the following calendar day. Show the coverage plot here. A sensor can appear in the archive for a long time yet supply comparatively few usable forecast examples: the issue day needs enough input measurements and the target day needs enough measurements to score the answer.
+
+04_prepare_features.ipynb — What could we know at forecast time? It builds one row per target date with inputs available at 23:00 on the previous day. The current-day mean uses at least 17 hourly readings and ends with the 21:00–22:00 interval. Other inputs include one-, two- and seven-day PM₂.₅ lags, a past-week average, coverage counts, season and weekend. Keeping a complete calendar ensures “yesterday” still means yesterday when a sensor goes offline. This notebook assigns chronological splits, checks the boundaries and saves the feature database. Tomorrow’s observed mean is the target column used for learning and scoring.
+
+05_train_and_evaluate.ipynb — Does the model beat a simple forecast? On Aram’s prepared rows it compares four methods. Persistence repeats the current-day mean. Linear regression learns weighted contributions from the inputs. Random forest averages predictions from multiple trees. Histogram gradient boosting builds trees in sequence to correct earlier errors. The notebook fits on training dates, chooses the lowest validation MAE, and measures performance on later held-out dates. It also saves monthly errors and tests which predictors matter by shuffling one validation feature at a time. Its main outputs are a fitted model file and an evaluation report.
+
+06_explain_with_ollama.ipynb — The reproducible notebook explanation. It reads the evaluation JSON and prepares verified facts about a forecast or model comparison. Local Gemma 3n E2B chooses a presentation format and a fact to emphasize. Python assembles the explanation and can use a verified fallback. This demonstrates how a language model can help communicate a result while the numbers still come from the evaluation.
+
+07_build_station_models.ipynb — How the project expands beyond Aram. It collects Rubinyants and Arshakunyats data, prepares each street’s features, evaluates the four methods independently, and saves a model, report and databases per street. Aram uses fixed calendar split boundaries. The additional-station workflow places its boundaries near 70% and 85% of its ordered eligible dates. All use earlier data for training and later data for assessment, but their test periods can differ.
+
+2. The files connecting Jupyter to the website
+
+For Aram Street the four files are directly under data/:
+  data/airscope.sqlite3           Original records, hourly and daily observations, and dataset metadata.
+  data/airscope-features.sqlite3  Dated forecasting examples, predictor names and dataset metadata.
+  data/airscope-model.joblib      Saved forecasting model bundle used to make predictions.
+  data/airscope-evaluation.json   Selected model, validation and test scores, monthly errors, historical predictions and measured outcomes, and limitations.
+
+The same four roles recur in two station folders:
+  data/stations/2960665/          27/16 Rubinyants Street.
+  data/stations/2960645/          27/3 Arshakunyats Street.
+
+Inside EACH folder:
+  observations.sqlite3           Saved daily observations for that street. These snapshots contain a daily table.
+  features.sqlite3               That station’s dated feature rows and predictor definitions.
+  model.joblib                   That station’s fitted model bundle.
+  evaluation.json                That station’s selection, coverage information, scores and replay examples.
+
+A simple way to remember the difference: the observation database answers “What did the sensor measure?” The feature database answers “What did the model know at the time?” The model file answers “What does it predict?” The evaluation report answers “How well did it do?”
+
+3. What happens when someone uses the website
+
+app.py — The Flask backend. It maps the selected station ID to its own files, fetches recent OpenAQ readings when configured, checks coverage, and runs the selected model when a live forecast is eligible. It also handles chat. The / route renders the dashboard. /api/results returns station results as JSON. /api/chat receives a question and recent conversation, assembles station evidence and calls Ollama. /health reports service status. Useful functions to show are make_live_forecast(), street_comparisons() and explain_results().
+
+templates/index.html — The dashboard layout. Flask fills it with the station, data freshness, chart data, prediction, errors and model comparison. The chat form lives here.
+templates/setup.html — The recovery screen that Flask can render when it cannot load required dashboard data.
+static/app.js — Browser interactions. Changing streets reloads the dashboard with the new station ID. This file draws charts, switches theme and sends chat messages to /api/chat with up to four recent exchanges. The Compare streets button uses the same chat endpoint.
+static/app.css — Layout, typography, dark-mode colours, chat styling and responsive behaviour.
+static/airscope-logo.svg — The AirScope wordmark used in the header and footer.
+static/airscope-icon.svg — The small symbol shown in the browser tab.
+
+For the live demo, select Rubinyants, then ask “Compare Aram and Rubinyants on test MAE.” Follow with “Which of those two had lower RMSE?” The server calculates rankings from saved reports and Gemma explains the terms. A question about which street had more pollution is different: compare measured concentrations on the same date. Historical comparisons can be shown from saved reports even when current sensor readings are unavailable.
+
+4. Supporting files
+
+README.md — Setup, notebook workflow, service routes, station selection and deployment notes.
+AirScope-project-description.txt — Shareable project overview with results and limitations.
+requirements.txt — Pinned dependencies for running the research notebooks and the project locally.
+requirements-web.txt — Smaller dependency list used by the web image to serve results and run predictions.
+.env.example — Example configuration showing which environment variables to set. The real OPENAQ_API_KEY belongs in the environment or a private .env file.
+.gitignore — Patterns Git ignores, including local secrets, caches and certain generated files.
+.dockerignore — Files excluded from the Docker build context, including local secrets, notebooks and caches.
+Dockerfile — Builds the web image from app.py, the templates, static assets and saved data. Gunicorn serves Flask inside the container.
+docker-compose.yml — Connects the web and private Ollama containers, provides persistent model storage and defines a one-time service to download Gemma. These files prepare the project for hosting on EC2.
+__pycache__/app.cpython-314.pyc — Generated Python bytecode. It is an interpreter cache and has no role in the research methodology.
+
+5. Five-minute presentation outline
+
+0:00–0:35 | The question. Show one station on the dashboard. Identify the target, unit and forecast time.
+0:35–1:20 | The evidence. Show the coverage plot from notebook 03. Explain why a day with only two observed hours cannot supply a reliable daily average for scoring.
+1:20–2:10 | One forecast. Open a saved Aram example for 28 November 2026. Imagine standing at 23:00 on 27 November. Only observations through the cutoff and earlier dates can become inputs. The archived forecast for 28 November was 43.95 µg/m³. The subsequently measured daily mean was 63.59 µg/m³. The forecast underestimated that day by 19.64 µg/m³. This is a historical replay.
+2:10–3:20 | The experiment. Show notebook 05 or the dashboard comparison. Explain why the baseline matters, why the validation period picks the model, and why the test period remains separate. That single 19.64 miss can coexist with an Aram test MAE of 3.32: one is an individual error, the other is the average over 28 scored dates.
+3:20–4:25 | The website. Change streets, then ask the two follow-up questions above. Rubinyants had the lower test MAE (3.28 versus 3.32 µg/m³). Aram had the lower test RMSE (4.99 versus 5.75 µg/m³). MAE measures a typical miss in the sense of average absolute size. RMSE gives large misses extra weight.
+4:25–5:00 | Your conclusion. On held-out MAE, the selected model narrowly beat persistence at Rubinyants (3.28 versus 3.39). Persistence did better at Aram (3.11 versus 3.32) and Arshakunyats (10.85 versus 15.44). The evidence supports checking a simple baseline at every street before relying on a more complex model.
+
+6. Questions to practise aloud
+
+Why not shuffle the rows? In use, the model always predicts the future from the past. A random split would let later conditions influence training for earlier predictions.
+
+Why use 17 hours in one place and 18 in another? They answer different questions. Seventeen is the minimum coverage for the partial issue day available before the forecast. Eighteen is the minimum for accepting an observed daily outcome. These are project coverage choices.
+
+Can a street have low model error and high pollution? Yes. Error measures the distance between a prediction and an observation. Pollution is the observed concentration itself. A model can predict a high concentration accurately.
+
+Did Gemma predict the number? The fitted forecasting model produced it. Gemma explains saved results or general concepts. The server supplies the evidence and calculates street rankings.
+
+What would strengthen the study? Log future forecasts at their actual issue time and score them after measurements arrive. Archive timestamps establish measurement periods, but the historical replay cannot verify exactly when each record reached the API. The evaluated models use pollution and calendar features. Testing weather would require forecasts available at issue time.

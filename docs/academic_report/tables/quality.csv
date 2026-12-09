@@ -1,0 +1,4 @@
+street,matched_rows,invalid_timestamps,wrong_units,nonfinite,negative,exact_duplicates,conflict_rows,conflict_timestamps,retained_records,valid_hours,expected_hours,zero_days,incomplete_days,complete_days,coverage_percent
+Aram,45557,0,0,0,0,0,0,0,45557,14453,20472,2,408,443,70.5988667448222
+Rubinyants,45373,0,0,0,0,0,0,0,45373,14419,20472,4,398,451,70.43278624462681
+Arshakunyats,45119,0,0,0,0,0,0,0,45119,14418,20472,3,398,452,70.42790152403282

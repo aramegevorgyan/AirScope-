@@ -1,0 +1,61 @@
+street,model,feature,mae_increase,sd
+Aram,Random forest,persistence_ug_m3,12.21757090775338,2.724897304176337
+Aram,Random forest,hours_through_22,-0.06606059482803639,0.024809385315280874
+Aram,Random forest,pm25_lag_1d,0.46533537889946786,0.11902246410842962
+Aram,Random forest,pm25_lag_2d,0.010858919666203004,0.1376788196463834
+Aram,Random forest,pm25_lag_7d,0.3248298873219162,0.1709190818732841
+Aram,Random forest,pm25_past_7d_mean,-0.07757739087818294,0.3137698134540605
+Aram,Random forest,valid_days_past_7d,0.01973173111006732,0.01853099897430393
+Aram,Random forest,target_season_sin,0.060061729451265755,0.04505696060835859
+Aram,Random forest,target_season_cos,1.4002747063012815,0.558052889091911
+Aram,Random forest,target_is_weekend,-0.0037894538013301116,0.11862029991904266
+Aram,Histogram gradient boosting,persistence_ug_m3,10.354057403960166,2.6639409513841614
+Aram,Histogram gradient boosting,hours_through_22,-0.012981477036849487,0.01067401711072221
+Aram,Histogram gradient boosting,pm25_lag_1d,0.7987731121353501,0.20030015264652806
+Aram,Histogram gradient boosting,pm25_lag_2d,-0.019714409886581574,0.10921123163059086
+Aram,Histogram gradient boosting,pm25_lag_7d,0.7712993629248404,0.3571367882323364
+Aram,Histogram gradient boosting,pm25_past_7d_mean,1.4140666405686475,0.5287371716471383
+Aram,Histogram gradient boosting,valid_days_past_7d,0.01596337156757377,0.025405990175912604
+Aram,Histogram gradient boosting,target_season_sin,0.0,0.0
+Aram,Histogram gradient boosting,target_season_cos,2.5945994398520438,0.9079749699415142
+Aram,Histogram gradient boosting,target_is_weekend,0.03309762365085955,0.01355341817783931
+Rubinyants,Random forest,persistence_ug_m3,15.639743472666812,2.560232296997818
+Rubinyants,Random forest,hours_through_22,0.05014587857839237,0.030007168343936255
+Rubinyants,Random forest,pm25_lag_1d,0.294424281370413,0.14524825768310282
+Rubinyants,Random forest,pm25_lag_2d,-0.34839841628344614,0.1163124243391446
+Rubinyants,Random forest,pm25_lag_7d,0.1508736863465121,0.1435592150356019
+Rubinyants,Random forest,pm25_past_7d_mean,-0.0821510901598077,0.44633438668261555
+Rubinyants,Random forest,valid_days_past_7d,0.03181347496828746,0.054717475668298016
+Rubinyants,Random forest,target_season_sin,-0.20037711360333788,0.26368353459179067
+Rubinyants,Random forest,target_season_cos,-0.15750472542823002,0.13205703098025187
+Rubinyants,Random forest,target_is_weekend,-0.006630348039592393,0.005666306462166889
+Rubinyants,Histogram gradient boosting,persistence_ug_m3,15.212466030842053,2.504555025906959
+Rubinyants,Histogram gradient boosting,hours_through_22,0.053056865285498134,0.029321678319233657
+Rubinyants,Histogram gradient boosting,pm25_lag_1d,0.06720062748772682,0.2408292876069668
+Rubinyants,Histogram gradient boosting,pm25_lag_2d,-0.09910285665106056,0.07952673115784603
+Rubinyants,Histogram gradient boosting,pm25_lag_7d,-0.13175883849187753,0.23784064388270082
+Rubinyants,Histogram gradient boosting,pm25_past_7d_mean,-0.003543882769124318,0.42376014987164057
+Rubinyants,Histogram gradient boosting,valid_days_past_7d,0.10695068724762735,0.11644363753980082
+Rubinyants,Histogram gradient boosting,target_season_sin,0.4228228934188676,0.20521853737695914
+Rubinyants,Histogram gradient boosting,target_season_cos,-0.2233806591673646,0.29046206916214673
+Rubinyants,Histogram gradient boosting,target_is_weekend,-0.0024369190102491167,0.001887629348550218
+Arshakunyats,Random forest,persistence_ug_m3,18.07251858247382,2.7563511912383043
+Arshakunyats,Random forest,hours_through_22,0.07286157085039013,0.10654683603670455
+Arshakunyats,Random forest,pm25_lag_1d,-0.12890745298619644,0.1289096793651237
+Arshakunyats,Random forest,pm25_lag_2d,-0.00930385726346028,0.12741873757673028
+Arshakunyats,Random forest,pm25_lag_7d,-0.1378403321453079,0.21390517835766848
+Arshakunyats,Random forest,pm25_past_7d_mean,-1.2855352389983565,0.9566181665941801
+Arshakunyats,Random forest,valid_days_past_7d,-0.21998817462721343,0.2256511326694728
+Arshakunyats,Random forest,target_season_sin,-0.3775622983845057,0.1954015435242528
+Arshakunyats,Random forest,target_season_cos,-0.22633525841691515,0.4938425639780684
+Arshakunyats,Random forest,target_is_weekend,0.02824190196791987,0.02189594889578639
+Arshakunyats,Histogram gradient boosting,persistence_ug_m3,13.601102604172944,2.2309800195274745
+Arshakunyats,Histogram gradient boosting,hours_through_22,-0.05625770531086571,0.04248621001077901
+Arshakunyats,Histogram gradient boosting,pm25_lag_1d,0.24027740628688044,0.2725858673653832
+Arshakunyats,Histogram gradient boosting,pm25_lag_2d,-0.3305819437427835,0.42462479153328336
+Arshakunyats,Histogram gradient boosting,pm25_lag_7d,-0.045670138402231775,0.39218906801758957
+Arshakunyats,Histogram gradient boosting,pm25_past_7d_mean,-0.03142186453791895,0.8405533512330761
+Arshakunyats,Histogram gradient boosting,valid_days_past_7d,0.0018316393627029193,0.0048460622452714455
+Arshakunyats,Histogram gradient boosting,target_season_sin,-0.15076647794716536,0.04426560727504801
+Arshakunyats,Histogram gradient boosting,target_season_cos,-0.6492520397872612,0.695211111228028
+Arshakunyats,Histogram gradient boosting,target_is_weekend,-0.003271944666313864,0.13087114069502062

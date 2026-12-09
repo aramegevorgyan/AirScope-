@@ -8,6 +8,8 @@ services:
       OLLAMA_MODEL: ${OLLAMA_MODEL:-gemma3n:e2b}
       OPENAQ_API_KEY: ${OPENAQ_API_KEY:-}
       OPENAQ_CACHE_SECONDS: ${OPENAQ_CACHE_SECONDS:-600}
+    volumes:
+      - cutoff-snapshots:/app/instance
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -42,3 +44,4 @@ services:
 
 volumes:
   ollama-models:
+  cutoff-snapshots:

@@ -1,0 +1,13 @@
+street,split,n,first,last,features
+Aram,train,236,2024-08-01,2025-12-28,10
+Aram,validation,33,2026-01-01,2026-06-29,10
+Aram,test,28,2026-07-14,2026-11-28,10
+Aram,later,3,2026-11-29,2026-12-01,10
+Rubinyants,train,212,2024-08-04,2025-11-21,10
+Rubinyants,validation,44,2025-11-25,2026-03-07,10
+Rubinyants,test,46,2026-03-09,2026-11-28,10
+Rubinyants,later,3,2026-11-29,2026-12-02,10
+Arshakunyats,train,206,2024-08-03,2025-10-14,10
+Arshakunyats,validation,44,2025-10-16,2026-01-27,10
+Arshakunyats,test,45,2026-02-01,2026-11-28,10
+Arshakunyats,later,1,2026-12-02,2026-12-02,10

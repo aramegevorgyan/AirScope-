@@ -1,0 +1,61 @@
+Historical edition — this guide describes the original fixed-parameter evaluation. For the current nine-notebook experiment, selected models and revised scores, use docs/academic_report/ACADEMIC_REPORT.md.
+
+AirScope — Explainable Next-Day PM₂.₅ Forecasting in Yerevan
+Individual university machine-learning project
+
+Project overview
+
+AirScope asks a practical question: at 23:00 in Yerevan, how accurately can we predict tomorrow’s average concentration of fine particulate matter (PM₂.₅) at a particular street sensor? A user selects a street, examines its measurements and forecast, and can ask a local AI assistant to explain the result or compare it with another street. The forecasting models produce the predictions. The language model explains the evidence in ordinary language.
+
+Data and attribution
+
+AirScope uses pollution measurements supplied by Clarity through OpenAQ. The three monitored locations are 32 Aram Street (OpenAQ location 2960639, sensor 10141051), 27/16 Rubinyants Street (2960665, sensor 10141046), and 27/3 Arshakunyats Street (2960645, sensor 10141068). All three measure PM₂.₅, OpenAQ parameter 2, in micrograms per cubic metre (µg/m³).
+
+The saved evaluations use the public OpenAQ archive. The project also supports authenticated collection with the OpenAQ v3 API, and the dashboard uses that API to request recent hourly readings. The API key is supplied through the environment. SQLite stores observations and prepared features. Weather was part of the original proposal. The evaluated models use pollution history, coverage and calendar features. Testing weather would require forecasts that were available at the original issue time.
+
+Cleaning and forecast design
+
+The notebooks convert timestamps to Yerevan local time, validate units and reject negative or non-finite readings. They collapse identical duplicates, exclude timestamps with conflicting values, and construct an hourly timeline so data gaps stay visible. A daily target is the mean of valid hourly measurements and requires at least 18 observed hours. Days with too little coverage retain a missing target. Filling those targets would mean scoring predictions against invented observations.
+
+The planned forecast time is 23:00 local time. The current-day input uses at least 17 observed hours, with the 21:00–22:00 interval as the latest eligible hour. The predictors include the current-day mean available by the cutoff, PM₂.₅ at lags of one, two and seven days, a recent seven-day mean, coverage counts, seasonal terms and a weekend indicator. Tomorrow’s measurements are used later to score the forecast.
+
+Model selection and evaluation
+
+Each street has its own fitted model and evaluation. Four methods are compared: persistence, linear regression, random forest and histogram gradient boosting. Persistence uses the current day’s available mean as tomorrow’s prediction. It tests whether the added complexity of a learned model improves on a simple forecast.
+
+Examples are split in chronological order. Models learn from the training period. The lowest validation mean absolute error (MAE) determines the selected model before the held-out test period is scored. MAE gives the average size of a miss in µg/m³. Root mean squared error (RMSE) gives more weight to large misses. The reports retain predictions and measurements by test date and summarise errors by month. The Aram notebook also uses validation permutation importance to examine which predictors the model relies on. The current-day PM₂.₅ mean had the largest effect on its validation MAE when shuffled.
+
+Results from the saved archive evaluation
+
+Street          Selected model               Train/validation/test dates   Test MAE   Test RMSE   Baseline test MAE
+Aram            Histogram gradient boosting           236 / 33 / 28           3.32        4.99              3.11
+Rubinyants      Random forest                         212 / 44 / 46           3.28        5.75              3.39
+Arshakunyats    Random forest                         206 / 44 / 45          15.44       37.34             10.85
+
+All error values are in µg/m³. On test MAE, the validation-selected model improved slightly on persistence at Rubinyants. Persistence had lower test MAE at Aram and Arshakunyats. Aram’s selected model nevertheless had a lower test RMSE than persistence (4.99 versus 5.74). The relative result depends on the street and the kind of error being measured. The test findings are reported even when the baseline wins.
+
+Website and local assistant
+
+The Flask dashboard lets the user switch among the three streets. Each page shows the station, data freshness, historical readings, an eligible next-day forecast, historical forecasts with measured outcomes, and a model comparison. The same layout uses each station’s own artifacts. If a live reading or forecast is unavailable, the dashboard shows its status. A saved historical prediction can still be inspected with its original date.
+
+Gemma 3n E2B runs locally through Ollama. Users can ask general questions about air quality or machine learning and follow up on the last four exchanges while the station page remains open. The server calculates station comparisons from the reports. For historical comparisons, it can align the streets on a shared date and show both the forecast and the measured mean. Gemma explains the result, and the app checks generated claims against the evidence. Health questions can draw on general EPA information. Individual exposure, medical advice and the cause of a local pollution event are outside the scope of the station data.
+
+Reproducibility and deployment
+
+main.ipynb runs seven Jupyter notebooks in order: collection and import, cleaning and missing-value analysis, exploration, feature preparation, training and evaluation, explanation with Ollama, and the additional-station model build. Pinned dependencies, saved SQLite databases, fitted model files and JSON evaluation reports make the work inspectable. The Flask website serves those artifacts. A Dockerfile and Docker Compose configuration prepare the web app, Gunicorn and a private Ollama service for hosting on AWS EC2. A public EC2 deployment has not been verified for this description.
+
+Interpretation and limitations
+
+The scores describe covered test dates at three sensors. Data gaps and short test periods limit how far the results generalise. Each street can have different test dates, so a lower model error on one street does not establish cleaner air or a better model under identical conditions. Archived timestamps show when a measurement was taken. They cannot establish exactly when it first arrived in the API. For that reason the saved results are a retrospective replay. A prospective evaluation would record each live forecast at issue time and score it after the next day’s measurements arrive.
+
+Data and evidence references
+
+OpenAQ station pages:
+https://explore.openaq.org/locations/2960639
+https://explore.openaq.org/locations/2960665
+https://explore.openaq.org/locations/2960645
+
+Saved evaluation reports in the AirScope repository:
+data/airscope-evaluation.json
+data/stations/2960665/evaluation.json
+data/stations/2960645/evaluation.json

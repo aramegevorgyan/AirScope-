@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 jupyter lab main.ipynb
 ```
 
-The controller runs collection, cleaning, exploration, feature preparation, model evaluation, explanation, and the additional-station build in order. The dashboard includes trained Rubinyants and Arshakunyats snapshots from the OpenAQ public archive through November 28, 2026. Step 7 can rebuild them using the archive, or use v3 hourly data when `OPENAQ_API_KEY` is set. For offline archive replay, set `AIRSCOPE_ARCHIVE_DIR` to a directory containing the daily CSV.gz files in a subdirectory named for each location ID. Set `source = "archive"` to use the saved Aram Street snapshot. Set `source = "api"` to use the authenticated OpenAQ import for Aram Street.
+The controller runs collection, cleaning, exploration, feature preparation, model evaluation, explanation, and the additional-station build in order. The dashboard includes trained Rubinyants and Arshakunyats snapshots from the OpenAQ public archive through November 28, 2026. Step 7 follows the configured source, using the packaged archive by default or authenticated v3 hourly data in API mode. For offline archive replay, set `AIRSCOPE_ARCHIVE_DIR` to a directory containing the daily CSV.gz files in a subdirectory named for each location ID. Set `source = "archive"` to use the saved Aram Street snapshot. Set `source = "api"` to use the authenticated OpenAQ import for Aram Street.
 
 ## Start the web app
 
@@ -56,3 +56,9 @@ Every street keeps the same dashboard layout. When a station has no local model 
 ## AWS EC2
 
 The app is prepared to run as a container behind an HTTPS reverse proxy. Ollama is not published on the host network. Choose an EC2 size that can hold the Ollama model in memory; the web process can still show verified dashboard results if Ollama is temporarily unavailable.
+
+## UFAR academic experiment
+
+Run all cells of `main.ipynb` with the archive source, or use the command in [reproduction instructions](docs/academic_report/REPRODUCIBILITY.md). The packaged ZIP archives enable offline reconstruction. Step 7 follows the configured source. Steps 8 and 9 run training-only temporal Grid Search, score the later reserved dates and export the report. [Full report](docs/academic_report/ACADEMIC_REPORT.md) · [PDF](docs/academic_report/ACADEMIC_REPORT.pdf) · [evidence tables](docs/academic_report/tables/) · [exam checklist](docs/academic_report/EXAM_REQUIREMENTS_CHECKLIST.md).
+
+The archive dashboard uses the tuned station release when available. Set AIRSCOPE_MODEL_VERSION=fixed for the fixed-parameter workflow. Original audit copies are in docs/academic_report/historical/. Live forecasts require a station-specific response captured between 22:00 and 23:00 local time (configure AIRSCOPE_SNAPSHOT_DIR for persistent writable storage). Missing snapshots are reported explicitly. Use /api/results for pre-cutoff polling. The public EC2 endpoint has not been verified.
